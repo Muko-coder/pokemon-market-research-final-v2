@@ -17,10 +17,10 @@
 
     <h2>Research question and hypothesis</h2>
     <div class="card">
-      <p><b>Research question:</b> Is the PSA 10 population associated with the percentage price premium over ungraded cards?​</p>
-      <p><b>Null hypothesis
-      <p><b>Alternative hypothesis
-      <p><b>Working hypothesis:</b> A larger PSA 10 population is associated with a <i>smaller</i> premium (a scarcity effect: the more PSA 10 copies exist, the less extra collectors pay).</p>
+      <p><b>Research question.</b> Is the PSA 10 population associated with the percentage price premium over ungraded cards?​</p>
+      <p><b>Null hypothesis.</b> There is no relationship between PSA 10's population rate of a Pokémon card and its percentage price premium over its (ungraded) raw price.</p>
+      <p><b>Alternative hypothesis.</b> There is a negative slope relationship between PSA 10's population rate of a Pokémon card and its percentage price premium over its (ungraded) raw price.</p>
+      <p><b>Working hypothesis.</b> A larger PSA 10 population is associated with a <i>smaller</i> premium (a scarcity effect: the more PSA 10 copies exist, the less extra collectors pay).</p>
       <p class="small muted">Premium % = (PSA 10 price − raw price) ÷ raw price × 100. The hypothesis is stated as a statistical expectation about association; this study does not test causation.</p>
     </div>
     <h3>Objectives</h3>

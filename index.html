@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Market Research V2 – Sun &amp; Moon Era</title>
+<meta name="description" content="Interactive results for the Pokémon Market Research V2 project: PSA 10 population versus graded premium for 318 Sun &amp; Moon era cards, Nov 2025 – Oct 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="side-head">
+      <div class="optic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="1" fill="#FFC04A"/><rect x="3" y="2" width="10" height="3" fill="#E87A5D"/><rect x="2" y="5" width="12" height="2" fill="#E87A5D"/><rect x="1" y="7" width="14" height="2" fill="#100D06"/><rect x="6" y="6" width="4" height="4" fill="#FFC04A"/><rect x="7" y="7" width="2" height="2" fill="#E8D7AE"/><rect x="1" y="9" width="14" height="2" fill="#E8D7AE"/><rect x="2" y="11" width="12" height="2" fill="#E8D7AE"/><rect x="3" y="13" width="10" height="1" fill="#B8A57E"/><rect x="5" y="14" width="6" height="1" fill="#B8A57E"/></svg><i class="led"></i></div>
+      <div><div class="pix amber">DEX-LAB // V2.0</div><div class="side-title">Pokémon Market Research</div></div>
+      <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+    <nav id="nav" aria-label="Main">
+      <div class="pix dim navlabel">Modules</div>
+      <a href="#/overview" data-r="overview"><span>01 // Overview</span><em class="cur">_</em></a>
+      <a href="#/explorer" data-r="explorer"><span>02 // Card Explorer</span><em>318</em></a>
+      <a href="#/market" data-r="market"><span>03 // Market Research</span></a>
+      <a href="#/compare" data-r="compare"><span>04 // Card Comparison</span></a>
+      <a href="#/methodology" data-r="methodology"><span>05 // Methodology</span></a>
+      <a href="#/extras" data-r="extras" class="extra"><span>06 // Extras: Advanced</span><em class="pix">EXP</em></a>
+      <a href="#/downloads" data-r="downloads"><span>07 // Download Data</span><em class="pix">CSV</em></a>
+    </nav>
+    <div class="telemetry">
+      <div class="tele-head"><span class="pix dim">Telemetry</span><span class="sync"><i></i> SYNC</span></div>
+      <div class="tele"><div><b>CARDS IN STUDY</b><small>All retained</small></div><strong class="amber" id="tCards">318</strong></div>
+      <div class="tele"><div><b>SUN &amp; MOON ERA</b><small>Tracked sets</small></div><strong>16</strong></div>
+      <div class="tele"><div><b>WINDOW</b><small>Nov 2025 – Oct 2026</small></div><strong>12m</strong></div>
+      <div class="tele"><div><b>OBSERVATIONS</b><small>Usable of 3,816</small></div><strong class="cyan" id="tObs">3,788</strong></div>
+    </div>
+    <div class="status"><svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="2" width="4" height="2" fill="#FFC04A"/><rect x="4" y="4" width="7" height="3" fill="#FFC04A"/><rect x="11" y="5" width="3" height="2" fill="#58D5E8"/><rect x="6" y="4" width="2" height="2" fill="#E8D7AE"/><rect x="7" y="4" width="1" height="1" fill="#100D06"/><rect x="3" y="7" width="8" height="4" fill="#58D5E8"/><rect x="5" y="8" width="5" height="3" fill="#FFC04A"/><rect x="2" y="11" width="3" height="2" fill="#58D5E8"/><rect x="9" y="11" width="3" height="2" fill="#58D5E8"/></svg>
+      <div><span class="amber">SYS OK:</span> 12-mo panel · Non-causal association study</div></div>
+  </aside>
+  <div class="work">
+    <div class="cmd"><div class="cmd-l"><span class="amber">DEX-TERM:~$</span> <span id="cmdText">./analyze_sm_era --cards=318 --months=12 --mode=ols</span><i class="caret"></i></div>
+      <div class="cmd-r"><span class="amber"><i class="sq a"></i> AMBER-CORE</span><span class="cyan"><i class="sq c"></i> CYAN-AUX</span></div></div>
+    <main id="app" tabindex="-1"><p class="muted">Loading…</p></main>
+    <footer class="foot"><p>Pokémon Market Research V2 · Sun &amp; Moon era · 318 cards · Nov 2025 – Oct 2026. Results describe statistical associations in a 12-month sample; they are not causal estimates and not investment advice.</p></footer>
+  </div>
+</div>
+<script src="js/vendor/plotly-basic.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages_core.js"></script>
+<script src="js/pages_explorer.js"></script>
+<script src="js/pages_market.js"></script>
+<script src="js/pages_extras.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>

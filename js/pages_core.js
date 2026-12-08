@@ -6,7 +6,7 @@
     const [meta, pooled, idx, bsum, arsum, fsum] = await Promise.all(["meta", "pooled", "index"].map(n => getJSON(`data/${n}.json`)).concat(["bootstrap_summary", "ar_summary", "forecast_summary"].map(n => getJSON(`data/extras/${n}.json`))));
     const c = pooled.contrast, b = pooled.models.baseline, cr = pooled.models.cluster_robust, sn = pooled.models.sensitivity, sc = meta.status_counts, vc = meta.verification_counts;
     app.innerHTML = `
-    <h1>Does a larger PSA 10 population go with a smaller PSA 10 price premium?</h1>
+    <h1>PSA 10's population and price premium in the Pokémon card market</h1>
     <p class="lede">An empirical study of ${meta.n_cards} Pokémon cards from the Sun &amp; Moon era (${meta.n_cards ? "16" : ""} sets), tracked monthly from Nov 2025 to Oct 2026, relating the number of PSA 10 copies in circulation to the price premium of a PSA 10 over the same card ungraded.</p>
     <div class="grid g4">
       <div class="kpi"><b>${meta.n_cards}</b><span>cards in study (all retained)</span></div>
@@ -17,8 +17,10 @@
 
     <h2>Research question and hypothesis</h2>
     <div class="card">
-      <p><b>Research question.</b> Is the number of PSA 10 graded copies of a card related to how much more a PSA 10 sells for than a raw (ungraded) copy?</p>
-      <p><b>Working hypothesis.</b> A larger PSA 10 population is associated with a <i>smaller</i> premium (a scarcity effect: the more PSA 10 copies exist, the less extra collectors pay).</p>
+      <p><b>Research question:</b> Is the PSA 10 population associated with the percentage price premium over ungraded cards?​</p>
+      <p><b>Null hypothesis
+      <p><b>Alternative hypothesis
+      <p><b>Working hypothesis:</b> A larger PSA 10 population is associated with a <i>smaller</i> premium (a scarcity effect: the more PSA 10 copies exist, the less extra collectors pay).</p>
       <p class="small muted">Premium % = (PSA 10 price − raw price) ÷ raw price × 100. The hypothesis is stated as a statistical expectation about association; this study does not test causation.</p>
     </div>
     <h3>Objectives</h3>
@@ -26,7 +28,7 @@
 
     <h2>Data and coverage</h2>
     <div class="grid g2">
-      <div class="card"><h3 style="margin-top:0">Sources</h3><ul class="tight"><li><b>GemRate</b> – PSA 10 population counts (monthly mean).</li><li><b>PriceCharting</b> – raw, PSA 9 and PSA 10 prices.</li><li><b>TCGdex</b> – card metadata (names, numbers, sets).</li></ul><p class="small muted">Collected by automated scripts; period ${esc(meta.period_start)} to ${esc(meta.period_end)}. Details on the Methodology page.</p></div>
+      <div class="card"><h3 style="margin-top:0">Sources</h3><ul class="tight"><li><b>GemRate</b> – PSA 10 population counts (monthly mean).</li><li><b>PriceCharting</b> – (Ungraded)raw, and PSA 10 prices.</li><li><b>TCGdex</b> – card metadata (names, numbers, sets).</li></ul><p class="small muted">Collected by automated scripts; period ${esc(meta.period_start)} to ${esc(meta.period_end)}. Details on the Methodology page.</p></div>
       <div class="card"><h3 style="margin-top:0">Regression eligibility (all ${meta.n_cards} cards stay in the study)</h3>
         ${tableHTML([["Regression fitted", sc.eligible], ["Not fitted: insufficient variation", sc.insufficient_variation], ["Not fitted: insufficient observations", sc.insufficient_observations], ["Not fitted: no PSA 10 price data", sc.no_data]])}
         <p class="small muted">Printing check: ${vc.reference_compatible} consistent with reference, ${vc.needs_variant_review} unverified (flagged for review; kept in all results).</p></div>
